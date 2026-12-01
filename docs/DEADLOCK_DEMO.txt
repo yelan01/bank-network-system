@@ -1,0 +1,50 @@
+DEADLOCK DEMONSTRATION
+======================
+
+Purpose
+-------
+This demo provides direct runtime evidence for the classic deadlock condition
+and the lock-ordering rule used by the banking system.
+
+Run
+---
+make deadlock-test
+
+Unsafe case
+-----------
+Process A:
+  lock account 1001
+  then wait for account 1002
+
+Process B:
+  lock account 1002
+  then wait for account 1001
+
+Both processes hold one lock and wait for the other. This is a circular wait.
+The teaching demo uses pthread_mutex_timedlock() so it can detect and report
+the deadlock instead of hanging forever.
+
+Expected evidence:
+  DEADLOCK DETECTED
+  [UNSAFE RESULT] PASS
+
+Fixed case
+----------
+Both transfer directions use the same global order:
+
+  lock lower Account ID first
+  lock higher Account ID second
+
+Therefore A->B and B->A cannot form a circular wait.
+
+Expected evidence:
+  [FIXED RESULT] PASS: both transfers completed without deadlock.
+
+Production connection
+---------------------
+server/bank.c uses the same deterministic ordering rule in bank_transfer():
+
+  first  = account with smaller Account ID
+  second = account with larger Account ID
+
+This is the actual deadlock-prevention mechanism used by the project.

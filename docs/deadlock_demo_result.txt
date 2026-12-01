@@ -1,0 +1,26 @@
+
+=== UNSAFE DEMO: opposite lock order ===
+A: account 1001 -> account 1002
+B: account 1002 -> account 1001
+[UNSAFE B] lock account 1002
+[UNSAFE A] lock account 1001
+[UNSAFE A] now waiting for account 1002 ...
+[UNSAFE B] now waiting for account 1001 ...
+[UNSAFE B] DEADLOCK DETECTED: timed out waiting for account 1001
+[UNSAFE A] DEADLOCK DETECTED: timed out waiting for account 1002
+[UNSAFE RESULT] PASS: circular wait reproduced and detected safely.
+
+=== FIXED DEMO: deterministic Account ID lock order ===
+Both A->B and B->A lock 1001 first, then 1002.
+[FIXED A->B] lock lower Account ID first: 1001
+[FIXED B->A] lock lower Account ID first: 1001
+[FIXED A->B] lock higher Account ID second: 1002
+[FIXED A->B] acquired both locks; transfer can proceed
+[FIXED B->A] lock higher Account ID second: 1002
+[FIXED B->A] acquired both locks; transfer can proceed
+[FIXED RESULT] PASS: both transfers completed without deadlock.
+
+=== SUMMARY ===
+Unsafe order : deadlock/circular wait demonstrated with timed detection
+Fixed order  : ascending Account ID order prevents circular wait
+Production bank_transfer() uses the fixed ordering rule.
