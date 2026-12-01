@@ -1,0 +1,11 @@
+bash tests/security_demo.sh
+Account ID: Password: LOGIN failed: authentication failed
+
+Expected authentication failure client exit code: 1
+
+=== Security demo server log ===
+06:41:23.645 [INFO] pid=1092 Bank server listening on port 19091 with 4 prefork workers
+06:41:23.645 [INFO] pid=1092 Demo accounts: 1001/pw1001 ... 1008/pw1008
+06:41:23.947 [INFO] pid=1092 Graceful shutdown started
+06:41:23.947 [INFO] pid=1092 requests=1 success=0 failure=1
+06:41:23.947 [INFO] pid=1092 Shared memory and locks released; shutdown complete

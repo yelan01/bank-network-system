@@ -1,0 +1,86 @@
+HIGH-CONCURRENCY BANK NETWORK SERVICE SYSTEM
+============================================
+
+[Client Side]
+Multi-thread Stress Client (100+ pthreads)
+        |
+        | each thread owns one TCP connection
+        | LOGIN / DEPOSIT / WITHDRAW / BALANCE / TRANSFER / HEARTBEAT
+        v
+[libbanknet.a]
+        |- Socket Wrapper
+        |- Protocol Encode / Decode
+        |- CRC32
+        `- Logging
+        |
+        v
+[Custom Binary Bank Protocol over TCP]
+        |
+        |- Packet Length (4 bytes)
+        |- Version       (2 bytes)
+        |- OpCode        (2 bytes)
+        |- Request ID    (4 bytes)
+        |- Body Length   (4 bytes)
+        `- CRC32         (4 bytes)
+        + opcode-specific Body
+        |
+        v
+=========================== NETWORK ===========================
+        |
+        v
+[Server Master Process]
+        |- create listening socket
+        |- create POSIX Shared Memory
+        |- initialize PTHREAD_PROCESS_SHARED mutexes
+        |- prefork Worker Process pool
+        `- catch SIGINT/SIGTERM for graceful shutdown
+        |
+        +----------------+----------------+----------------+
+        v                v                v                v
+     Worker 1         Worker 2         Worker 3        Worker N
+        |                |                |                |
+        +----------------+----------------+----------------+
+                                 |
+                                 v
+                     [Protocol Validation]
+                     |- length/version validation
+                     |- opcode validation
+                     |- CRC32 integrity validation
+                     `- LOGIN session validation
+                                 |
+                                 v
+                       [Business Logic]
+                     LOGIN / DEPOSIT / WITHDRAW
+                     BALANCE / TRANSFER / HEARTBEAT
+                                 |
+                                 v
+                     [POSIX Shared Memory]
+                     |- Account table
+                     |- Balance
+                     |- Total requests
+                     |- Success count
+                     `- Failure count
+                                 |
+                                 v
+                     [Synchronization]
+                     Process-shared mutex per account
+                     TRANSFER locks accounts in ascending
+                     Account ID order to avoid deadlock
+                                 |
+                                 v
+                          [TCP Response]
+                                 |
+                                 v
+                         [Client Metrics]
+                     |- Average latency
+                     |- Min/Max latency
+                     |- Success/Failure
+                     `- Throughput (req/s)
+
+Reliability path:
+SIGINT/SIGTERM -> stop accepting -> terminate workers -> waitpid()
+-> destroy process-shared mutexes -> munmap() -> shm_unlink() -> exit
+
+Stress consistency proof:
+Each stress thread repeatedly DEPOSITs 100 cents then WITHDRAWs 100 cents
+from account 1001. With correct locking, final balance remains $10000.00.

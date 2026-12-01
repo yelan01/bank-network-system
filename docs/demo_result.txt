@@ -1,0 +1,19 @@
+bash tests/run_demo.sh
+
+=== Stress Test Result ===
+Concurrent connections : 100
+Cycles / connection    : 5
+Measured requests       : 1100
+Success / Failure       : 1100 / 0
+Elapsed                 : 0.012 s
+Average latency         : 0.067 ms
+Min / Max latency       : 0.008 / 0.631 ms
+Throughput              : 91387.82 req/s
+Final account 1001      : $10000.00 (CONSISTENT; expected $10000.00)
+
+=== Server shutdown evidence ===
+06:41:11.590 [INFO] pid=955 Bank server listening on port 19090 with 8 prefork workers
+06:41:11.590 [INFO] pid=955 Demo accounts: 1001/pw1001 ... 1008/pw1008
+06:41:12.021 [INFO] pid=955 Graceful shutdown started
+06:41:12.022 [INFO] pid=955 requests=1302 success=1302 failure=0
+06:41:12.022 [INFO] pid=955 Shared memory and locks released; shutdown complete
