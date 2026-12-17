@@ -279,17 +279,35 @@ bank_network_system/
 ├── Makefile
 └── README.md
 ```
-
 ## 13. Team Contribution
 
-Replace these placeholders before submission:
+This project is developed by two members, with responsibilities divided between Server-side and Client-side development.
 
-```text
-Member A: Server Master/Worker and graceful shutdown
-Member B: Client pthread stress test and performance statistics
-Member C: Custom protocol, CRC32, and static library
-Member D: Shared memory, account logic, and synchronization
-```
+| Technical Area | Server Developer | Client Developer |
+|---|:---:|:---:|
+| Multi-Process | ✓ | |
+| Prefork | ✓ | |
+| fork() | ✓ | |
+| IPC | ✓ | |
+| Shared Memory | ✓ | |
+| Mutex | ✓ | |
+| Race Condition | ✓ | |
+| Deadlock | ✓ | |
+| Multi-Thread | | ✓ |
+| Barrier | | ✓ |
+| Custom Protocol | | ✓ |
+| CRC32 | | ✓ |
+| Stress Test | | ✓ |
+| Latency | | ✓ |
+| Throughput | | ✓ |
+
+### Server Developer
+
+Responsible for the Server-side architecture, including Multi-Process design, Prefork workers, IPC, POSIX Shared Memory, Mutex synchronization, Race Condition handling, and Deadlock prevention.
+
+### Client Developer
+
+Responsible for the Client-side architecture, including Multi-Thread stress testing, Barrier synchronization, Custom Protocol, CRC32, Latency measurement, and Throughput statistics.
 
 ## 14. Submission Checklist
 
