@@ -1,5 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
+// bank.h：銀行帳戶、Shared Memory、Deposit/Withdraw/Transfer 函式。
 #include "bank.h"
+// protocol.h：Opcode、Header、Body、封包收送。
 #include "protocol.h"
 #include <errno.h>
 #include <fcntl.h>
