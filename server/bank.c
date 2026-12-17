@@ -82,7 +82,7 @@ int bank_shared_create(bank_shared_t **out) {
 
 // bank_shared_destroy：Server 關機時清掉銀行共用資源。
 void bank_shared_destroy(bank_shared_t *s) {
-    if (!s) return
+    if (!s) return;
     // 逐一銷毀 8 個 Account Mutex。
     for (int i = 0; i < BANK_ACCOUNT_COUNT; ++i) pthread_mutex_destroy(&s->accounts[i].lock);
     // 銷毀統計 Mutex。
